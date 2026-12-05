@@ -1,77 +1,84 @@
-# NuraOS Device Port: Lenovo Tab E7 (`lenovo-tb-7104i`)
+# NuraOS Port & Prebuilt ROM: Lenovo Tab E7 (`lenovo-tb-7104i`)
 
 [![Status](https://img.shields.io/badge/Status-Experimental%20%2F%20WIP-red?style=for-the-badge)](https://wiki.nura.eco)
+[![Model](https://img.shields.io/badge/Model-TB--7104I%20(3G%2BWiFi)-orange?style=for-the-badge)]()
 [![Kernel](https://img.shields.io/badge/Kernel-Linux%203.18.79-blue?style=for-the-badge)](https://www.kernel.org/)
 [![Architecture](https://img.shields.io/badge/Arch-armv7-lightgrey?style=for-the-badge)]()
+[![Release](https://img.shields.io/badge/Build-Prebuilt%20ROM%20Included-success?style=for-the-badge)]()
+
+> [!CAUTION]
+> **Hardware Variant Compatibility Warning (`TB-7104I` ONLY)**  
+> This port and the included prebuilt ROM are strictly for the **3G + Wi-Fi (`TB-7104I`)** variant of the Lenovo Tab E7 (powered by the MediaTek MT8321).  
+> **DO NOT** flash these images onto the **Wi-Fi only (`TB-7104F`)** model (which uses the MediaTek MT8167 SoC). Flashing across mismatched chipsets will result in a hard brick.
 
 > [!WARNING]
-> **Early Development / Experimental Port**  
-> Most hardware features—including Wi-Fi, Bluetooth, and 3D acceleration—are currently non-functional. This repository is intended for developers and contributors working on device bring-up, not for daily driving.
+> **Early Development / Experimental Build**  
+> Core connectivity and graphics features—including Wi-Fi, Bluetooth, and 3D acceleration—are currently broken. This repository provides both device bring-up sources and a prebuilt image for developers and testers, **not** for daily use.
 
 ---
 
-## Hardware Specifications
+## Repository Contents
 
-| Component | Specification |
-| :--- | :--- |
-| **Manufacturer** | Lenovo |
-| **Model** | Tab E7 / Tab 7 Essential (`TB-7104I`) |
-| **Codename** | `lenovo-tb-7104i` |
-| **SoC** | MediaTek MT8321 |
-| **CPU** | Quad-core 1.3 GHz ARM Cortex-A7 |
-| **GPU** | ARM Mali-400 MP2 |
-| **Display** | 7.0" TFT LCD (1024 × 600) |
-| **Kernel** | Linux 3.18.79 (Downstream) |
+This repository includes both the device configuration sources and pre-compiled system/boot binaries for immediate testing:
+
+* `boot.img` — Prebuilt downstream Linux `3.18.79` kernel and NuraOS initramfs.
+* `rootfs.img` / `system.img` — Fully compiled NuraOS root filesystem image targeted for `lenovo-tb-7104i`.
+* `device/` & `kernel/` — Device tree, kernel configuration, and build scripts for compiling from source.
 
 ---
 
-## Feature Matrix
+## Hardware Specifications (`TB-7104I`)
 
-Hardware status reflects the current state tracked on the [Nura Wiki](https://wiki.nura.eco) device page.
+| Component | Specification | Notes |
+| :--- | :--- | :--- |
+| **Manufacturer** | Lenovo | — |
+| **Marketing Name** | Tab E7 / Tab 7 Essential | — |
+| **Exact Model** | `TB-7104I` | **3G + Wi-Fi SKU only** (Incompatible with `TB-7104F`) |
+| **Codename** | `lenovo-tb-7104i` | — |
+| **SoC** | MediaTek MT8321 | 28nm Quad-Core SoC |
+| **CPU** | 4× 1.3 GHz ARM Cortex-A7 | `armv7l` architecture |
+| **GPU** | ARM Mali-400 MP2 | Currently unaccelerated (software rendering) |
+| **RAM / Storage** | 1 GB LPDDR3 / 8 GB or 16 GB eMMC | Expandable via microSD |
+| **Display** | 7.0" TN TFT LCD (`1024 × 600`) | ~170 PPI |
+| **Kernel** | Linux `3.18.79` | Downstream MediaTek Android kernel base |
 
-| Category | Feature | Status | Notes |
+---
+
+## Feature & Defect Matrix
+
+Status data below reflects current hardware bring-up results documented on the [Nura Wiki](https://wiki.nura.eco).
+
+| Subsystem | Feature | Status | Technical Notes & Known Defects |
 | :--- | :--- | :--- | :--- |
-| **Core** | Display / Framebuffer | ![Working](https://img.shields.io/badge/Working-brightgreen?style=flat-square) | Console output functional |
-| **Core** | Touchscreen | ![Working](https://img.shields.io/badge/Working-brightgreen?style=flat-square) | Input registered properly |
-| **Core** | Physical Buttons | ![Working](https://img.shields.io/badge/Working-brightgreen?style=flat-square) | Power and volume keys functional |
-| **Connectivity** | USB Networking | ![Working](https://img.shields.io/badge/Working-brightgreen?style=flat-square) | SSH/Telnet works in initramfs and booted OS |
-| **Storage** | Internal eMMC | ![Working](https://img.shields.io/badge/Working-brightgreen?style=flat-square) | Read/write supported |
-| **Storage** | SD Card | ![Working](https://img.shields.io/badge/Working-brightgreen?style=flat-square) | External storage supported |
-| **Multimedia** | Audio | ![Working](https://img.shields.io/badge/Working-brightgreen?style=flat-square) | Speakers, microphone, and headset jack |
-| **Sensors** | Accelerometer | ![Working](https://img.shields.io/badge/Working-brightgreen?style=flat-square) | Screen orientation supported |
-| **Connectivity** | Wi-Fi | ![Broken](https://img.shields.io/badge/Broken-red?style=flat-square) | Firmware/driver bring-up required |
-| **Connectivity** | Bluetooth | ![Broken](https://img.shields.io/badge/Broken-red?style=flat-square) | Not functional |
-| **Graphics** | 3D Acceleration | ![Broken](https://img.shields.io/badge/Broken-red?style=flat-square) | Software rendering only (Mali-400 unsupported) |
-| **Multimedia** | Cameras | ![Broken](https://img.shields.io/badge/Broken-red?style=flat-square) | Front and rear sensors non-functional |
-| **Power** | Suspend / Sleep | ![Untested](https://img.shields.io/badge/Untested-yellow?style=flat-square) | Deep sleep behavior unverified |
-| **Connectivity** | USB OTG | ![Untested](https://img.shields.io/badge/Untested-yellow?style=flat-square) | Host mode unverified |
-| **Connectivity** | Cellular / Modem | ![Untested](https://img.shields.io/badge/Untested-yellow?style=flat-square) | Calls, SMS, and mobile data unverified |
-| **Sensors** | GPS | ![Untested](https://img.shields.io/badge/Untested-yellow?style=flat-square) | Location services unverified |
+| **Display** | Framebuffer / Panel | ![Working](https://img.shields.io/badge/Working-brightgreen?style=flat-square) | Console and framebuffer output initialize reliably |
+| **Input** | Touchscreen | ![Working](https://img.shields.io/badge/Working-brightgreen?style=flat-square) | Capacitive touch coordinates register accurately |
+| **Input** | Hardware Keys | ![Working](https://img.shields.io/badge/Working-brightgreen?style=flat-square) | Power, Volume Up, and Volume Down functional |
+| **Networking** | USB Gadget (RNDIS/ECM) | ![Working](https://img.shields.io/badge/Working-brightgreen?style=flat-square) | SSH and Telnet accessible via USB in both initramfs and rootfs |
+| **Storage** | Internal eMMC | ![Working](https://img.shields.io/badge/Working-brightgreen?style=flat-square) | Partition mounting and read/write operations functional |
+| **Storage** | MicroSD Slot | ![Working](https://img.shields.io/badge/Working-brightgreen?style=flat-square) | External storage detection and mounting functional |
+| **Audio** | ALSA / Audio Routing | ![Working](https://img.shields.io/badge/Working-brightgreen?style=flat-square) | Internal speaker, microphone, and 3.5mm headset jack work |
+| **Sensors** | Accelerometer | ![Working](https://img.shields.io/badge/Working-brightgreen?style=flat-square) | Orientation events reported properly |
+| **Networking** | Wi-Fi | ![Broken](https://img.shields.io/badge/Broken-red?style=flat-square) | MediaTek combo-chip firmware loading / WMT initialization fails |
+| **Networking** | Bluetooth | ![Broken](https://img.shields.io/badge/Broken-red?style=flat-square) | Dependent on MediaTek WMT/combo-chip bring-up |
+| **Graphics** | 3D Acceleration | ![Broken](https://img.shields.io/badge/Broken-red?style=flat-square) | No Mesa/Lima driver support on downstream 3.18; llvmpipe/CPU rendering only |
+| **Multimedia** | Cameras (Front & Rear) | ![Broken](https://img.shields.io/badge/Broken-red?style=flat-square) | MediaTek proprietary camera ISP/sensor drivers unimplemented |
+| **Power** | Suspend / Deep Sleep | ![Untested](https://img.shields.io/badge/Untested-yellow?style=flat-square) | S3/suspend-to-RAM entry and wake behavior unverified |
+| **USB** | USB OTG (Host Mode) | ![Untested](https://img.shields.io/badge/Untested-yellow?style=flat-square) | External USB peripheral power and enumeration unverified |
+| **Cellular** | 3G Modem / RIL | ![Untested](https://img.shields.io/badge/Untested-yellow?style=flat-square) | Voice calls, SMS, and cellular data unverified |
+| **Sensors** | GPS | ![Untested](https://img.shields.io/badge/Untested-yellow?style=flat-square) | GNSS/GPS positioning unverified |
 
 ---
 
-## UART & Hardware Debugging
+## Flashing the Prebuilt ROM
 
-For low-level kernel and bootloader debugging, UART pads are exposed on the mainboard:
+### Prerequisites
+* A **Lenovo Tab E7 (`TB-7104I`)** with an unlocked bootloader.
+* `adb` and `fastboot` installed on your host machine (or **MediaTek SP Flash Tool** with the MT8321 scatter file).
+* A full backup of your stock `boot`, `system`, `userdata`, and `nvram` partitions. **Do not erase `nvram`**, or you will lose your IMEI and baseband calibration.
 
-* **Baud Rate:** `921600`
-* **TX:** ![Confirmed](https://img.shields.io/badge/TX-Confirmed-brightgreen?style=flat-square) Outputs logs from the MediaTek preloader, Little Kernel (LK), and Linux userspace.
-* **RX:** ![Untested](https://img.shields.io/badge/RX-Untested-yellow?style=flat-square) Serial input has not yet been verified.
-
----
-
-## Building & Installation
-
-> [!NOTE]
-> Because this port is still in early development, it is not yet integrated into upstream build configurations and requires manual repository setup.
-
-1. **Clone the repository** into your local build environment.
-2. **Configure the target** for `lenovo-tb-7104i`.
-3. **Compile** the kernel and root filesystem image.
-4. **Flash** the resulting images to the device using `fastboot` or the MediaTek SP Flash Tool. Ensure you have a full backup of your stock partitions beforehand.
-
----
-
-## Contributing
-
-Contributions toward resolving the hardware defects listed above—particularly MediaTek Wi-Fi firmware loading and Mali-400 GPU support—are welcome. Please open an issue or submit a pull request with detailed logs and testing notes.
+### Option A: Flashing via Fastboot
+1. Boot the tablet into Fastboot mode (`Power + Volume Down` while powered off, or run `adb reboot bootloader`).
+2. Verify device detection and confirm the product identifier matches `TB-7104I`:
+   ```bash
+   fastboot devices
+   fastboot getvar product
